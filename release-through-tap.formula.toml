@@ -7,7 +7,7 @@ examples = [
   "Update the url and the sha256 for the release",
   "Release through the tap",
 ]
-version = 5
+version = 6
 type = "workflow"
 
 # The order here is not cosmetic. A tap has no staging: Homebrew reads the
@@ -45,7 +45,7 @@ needs = ["tarball"]
 # install, `brew test` and running the tool out of the keg covered the formula.
 [[steps]]
 id = "audit"
-title = "Run `brew audit --strict --online --formula ./Formula/<name>.rb` and fix what it reports"
+title = "Copy the working formula into Homebrew's clone of this tap, then run `brew audit --strict --online --formula adimpression/tap/<name>` and fix what it reports; Homebrew refuses formula paths"
 needs = ["edit"]
 
 # 2026-11-01, Homebrew 7.0.11: `brew install ./Formula/<name>.rb` is refused
