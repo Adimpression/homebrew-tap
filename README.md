@@ -11,6 +11,16 @@ newest first.
 
 Already installed from this tap: `brew upgrade dotdiw`.
 
+## dotdiw 4.2.1
+
+This maintenance release keeps 4.2.0's runtime behavior and tracker interface 4.
+Its operation contracts now derive natively with POA, and checks hold the
+application generator to those contracts. The released gRPC field numbers and
+encodings are preserved.
+
+Existing checkouts and tracker adapters continue to work. dotdiw-tracker-jira
+stays at 4.2.0 and works with 4.2.1.
+
 ## dotdiw 4.2.0
 
 dotdiw 4.2.0 lets a formula's step call one formula instead of repeating its
