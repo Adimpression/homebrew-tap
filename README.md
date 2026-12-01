@@ -11,6 +11,22 @@ newest first.
 
 Already installed from this tap: `brew upgrade dotdiw`.
 
+## dotdiw 5.0.0
+
+Formulas on Local and Jira can record one choice per run and make steps
+conditional on its outcome. Changing the evidence retires the choice and
+reopens affected work. Verify-using instructions use values recorded together
+on the same step and leave conflicting evidence unresolved.
+
+Jira operations use native issue IDs to follow runs, callers and members across
+key changes. The packaged Jira adapter ships from the same 5.0.0 tag as dotdiw.
+Upgrade both packages with `brew upgrade dotdiw dotdiw-tracker-jira`.
+
+Beads 1.3.4 can read existing choice runs. New choice pours require Local or
+Jira on that Beads version. See the
+[Dotdiw README](https://github.com/Adimpression/dotdiw/blob/v5.0.0/README.md#finishing-an-existing-beads-choice-on-bd-134)
+for the historical Beads recovery procedure.
+
 ## dotdiw 4.2.1
 
 This maintenance release keeps 4.2.0's runtime behavior and tracker interface 4.
