@@ -11,6 +11,11 @@ newest first.
 
 Already installed from this tap: `brew upgrade dotdiw`.
 
+## dotdiw 6.0.0
+
+Poured tasks keep their authored descriptions. A calling task also keeps the
+description of the formula it calls. The Jira adapter ships from the same tag.
+
 ## dotdiw 5.1.0
 
 Inline picks record pass, filter-out, or undetermined reports against the
