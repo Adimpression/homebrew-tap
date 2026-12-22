@@ -11,6 +11,20 @@ newest first.
 
 Already installed from this tap: `brew upgrade dotdiw`.
 
+## dotdiw 5.1.0
+
+Inline picks record pass, filter-out, or undetermined reports against the
+evidence that made the pick reportable. Dotdiw holds work when the tracker
+cannot verify the prerequisites used for a report or transition.
+
+Migration keeps unfinished copies held until their identities, relationships,
+and recorded values have been verified. The packaged Jira adapter ships from
+the same 5.1.0 tag as Dotdiw. Upgrade both with
+`brew upgrade dotdiw dotdiw-tracker-jira`.
+
+Beads formula pours require the pinned CLI and matching companion described in
+the [Beads setup instructions](https://github.com/Adimpression/dotdiw/blob/v5.1.0/trackers/README.md#beads-setup).
+
 ## dotdiw 5.0.0
 
 Formulas on Local and Jira can record one choice per run and make steps

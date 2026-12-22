@@ -3,9 +3,9 @@ class Dotdiw < Formula
 
   desc "Workflow discovery: the procedure that applies surfaces when work starts"
   homepage "https://github.com/Adimpression/dotdiw"
-  # Checksum computed from the downloaded v5.0.0 tag archive on 2026-12-01.
-  url "https://github.com/Adimpression/dotdiw/archive/refs/tags/v5.0.0.tar.gz"
-  sha256 "f1606fa63cc29375b32ca1b7e3c38134deafed7d54582290e68002fc3e0789d8"
+  # Checksum computed from the downloaded v5.1.0 tag archive.
+  url "https://github.com/Adimpression/dotdiw/archive/refs/tags/v5.1.0.tar.gz"
+  sha256 "3c91f2ba619ef8bfd44341aa8dfed8ee430d3c5008230717eb54310ba61599ac"
   license "Apache-2.0"
   head "https://github.com/Adimpression/dotdiw.git", branch: "main"
 

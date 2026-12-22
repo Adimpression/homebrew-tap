@@ -7,7 +7,7 @@ examples = [
   "Update the url and the sha256 for the release",
   "Release through the tap",
 ]
-version = 6
+version = 7
 type = "workflow"
 
 # The order here is not cosmetic. A tap has no staging: Homebrew reads the
@@ -19,7 +19,7 @@ type = "workflow"
 # before the pull request is pushed, while a fix can still go in that pull request.
 [[steps]]
 id = "promise"
-title = "In the tool's own repository, run its promise check before the pull request the release ships from is pushed, never after the merge -- for dotdiw: `dotdiw mol pour mol-check-promise-artifacts` and follow it through, every test suite included -- and amend the model, the IDL patches or the README in that pull request where the release changed what the tool does. Run it again only if `git rev-parse HEAD^{tree}` on the merge differs from the tree that passed"
+title = "Match the merged tree to the release PR's verified tree. For Dotdiw, accept the full checks or the release-preparation evidence defined in mol-make-pull-request. If the merged tree differs, use that formula to verify the delta."
 
 [[steps]]
 id = "tag"
