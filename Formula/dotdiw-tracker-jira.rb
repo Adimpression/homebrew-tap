@@ -1,9 +1,9 @@
 class DotdiwTrackerJira < Formula
   desc "Jira Cloud tracker adapter for dotdiw"
   homepage "https://github.com/Adimpression/dotdiw"
-  # Checksum computed from the downloaded v6.0.0 tag archive.
-  url "https://github.com/Adimpression/dotdiw/archive/refs/tags/v6.0.0.tar.gz"
-  sha256 "272dbf2e06f31c0d0244d1773cf0d025d1cdb5b9e4d3afc4fbf6a834c43dc6f6"
+  # Checksum computed from the downloaded v6.1.0 tag archive.
+  url "https://github.com/Adimpression/dotdiw/archive/refs/tags/v6.1.0.tar.gz"
+  sha256 "0e80de1156cc4ed0483e6bf955262c24ecb11323dbafc8bd9df289f3f6230c85"
   license "Apache-2.0"
 
   depends_on "adimpression/tap/dotdiw"
