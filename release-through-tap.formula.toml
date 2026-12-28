@@ -1,5 +1,5 @@
 formula = "mol-release-through-tap"
-description = "Ship a new version of a tool through this tap: confirm the tag it ships from, compute the tarball's checksum rather than copying one, bump the url and the sha256 in the same edit, audit and install the formula from the working copy before anything is published, then commit and push to main -- which is what every machine that has tapped this repo reads, the moment it lands. Use when a new version has been tagged upstream, when bumping a formula, when updating a url or a sha256, or when a release needs to reach brew install."
+description = "Ship a new version of a tool through this tap, from the tag its pull request created: confirm the tag is upstream and merged, compute the tarball's checksum rather than copying one, bump the url and the sha256 in the same edit, audit and install the formula from the working copy before anything is published, then commit and push to main -- which is what every machine that has tapped this repo reads, the moment it lands. The release runs no tests: the pull request tested what the tag names, by the parity of its major. Use when a new version has been tagged upstream, when bumping a formula, when updating a url or a sha256, or when a release needs to reach brew install."
 examples = [
   "Ship a new dotdiw version through this tap",
   "Bump the formula to the new version",
@@ -7,24 +7,19 @@ examples = [
   "Update the url and the sha256 for the release",
   "Release through the tap",
 ]
-version = 7
+version = 8
 type = "workflow"
 
 # The order here is not cosmetic. A tap has no staging: Homebrew reads the
 # formula off the default branch of this repo, so the push is the release. Every
 # check therefore belongs before the commit, not after it.
-# A release changes what the tool does and therefore what it promises. dotdiw
-# writes its promise down (product.yaml, praxis.yaml, poa/, contracts/) and has
-# a formula that re-derives and checks all of it against the program; it runs
-# before the pull request is pushed, while a fix can still go in that pull request.
-[[steps]]
-id = "promise"
-title = "Match the merged tree to the release PR's verified tree. For Dotdiw, accept the full checks or the release-preparation evidence defined in mol-make-pull-request. If the merged tree differs, use that formula to verify the delta."
-
+# The release tests nothing. The tool's pull request tested its change by the
+# parity of the major -- an even major, unstable, the surfaces it changed; an odd
+# major, stable, every suite -- and created the tag on the commit it verified.
+# The release ships exactly that commit, so all that is left is to confirm it.
 [[steps]]
 id = "tag"
-title = "Confirm the tag you are shipping from exists upstream and is immutable -- a formula pointed at a branch installs something different every time it is run"
-needs = ["promise"]
+title = "Confirm the tag the pull request created: it exists upstream as an annotated tag (`git ls-remote --tags origin <tag>`) and the commit it names is merged into main (`git merge-base --is-ancestor <tag> origin/main` in the tool's repository). Never create or move a tag here -- a missing or unmerged tag goes back to the pull request -- and never ship a branch, which installs something different every time it is run"
 
 # Written from the dotdiw repo's own history: a formula was committed carrying a
 # placeholder checksum because the tag did not exist yet, and a second commit was
