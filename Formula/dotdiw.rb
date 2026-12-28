@@ -5,7 +5,7 @@ class Dotdiw < Formula
   homepage "https://github.com/Adimpression/dotdiw"
   # Checksum computed from the downloaded v6.2.2 tag archive.
   url "https://github.com/Adimpression/dotdiw/archive/refs/tags/v6.2.2.tar.gz"
-  sha256 "8c7f7624c07e92bd53d05d7920940803da2ad32ae8ae6d97ba151f59805742a4"
+  sha256 "3257cc1bfe038423561912760bcf58c6a02c7e63e3d41c41779126ec6d56f6bd"
   license "Apache-2.0"
   head "https://github.com/Adimpression/dotdiw.git", branch: "main"
 
